@@ -23,6 +23,7 @@ class Program
                 presents.Add(present);
         } while (end == 0);
         Console.WriteLine(ListOfPresents(presents));
+        AmountOfPresents(presents);
     }
 
     private static string ListOfPresents(List<string> presents)
@@ -33,5 +34,11 @@ class Program
             result += $"{i+1}.- {presents[i]}\n";
         }
         return result;
+    }
+
+    private static void AmountOfPresents(List<string> presents)
+    {
+        Console.WriteLine($"Amount of presents: {presents.Count}");
+        Console.ReadKey();
     }
 }
