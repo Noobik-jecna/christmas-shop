@@ -22,5 +22,16 @@ class Program
             else
                 presents.Add(present);
         } while (end == 0);
+        Console.WriteLine(ListOfPresents(presents));
+    }
+
+    private static string ListOfPresents(List<string> presents)
+    {
+        string result = "Presents:\n";
+        for (int i = 0; i < presents.Count; i++)
+        { 
+            result += $"{i+1}.- {presents[i]}\n";
+        }
+        return result;
     }
 }
