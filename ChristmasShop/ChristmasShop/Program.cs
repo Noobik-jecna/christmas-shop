@@ -69,5 +69,13 @@ class Program
             }
             Console.WriteLine();
         }
+        for (int i = 0; i < height/3; i++)
+        {
+            for (int j = 0; j <height-1; j++)
+            {
+                Console.Write(" ");
+            }
+            Console.WriteLine("|");
+        }
     }
 }
