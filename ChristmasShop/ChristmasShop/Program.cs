@@ -15,7 +15,7 @@ class Program
         int end = 0;
         do
         {
-            Console.Write("What should Santa give? (end program=0): ");
+            Console.Write("\nWhat should Santa give? (end program=0): ");
             string present = Console.ReadLine();
             if (present == "0")
                 end = 1;
@@ -27,6 +27,7 @@ class Program
             }
         } while (end == 0);
         Console.WriteLine(ListOfPresents(presents));
+        ChristmasTree();
         AmountOfPresents(presents);
     }
 
@@ -41,6 +42,7 @@ class Program
             finalPrice += present.Price;
             i++;
         }
+        result += $"\nPrice for all presents: {finalPrice}";
         return result;
     }
 
@@ -48,5 +50,24 @@ class Program
     {
         Console.WriteLine($"Amount of presents: {presents.Count}");
         Console.ReadKey();
+    }
+
+    private static void ChristmasTree()
+    {
+        Console.Write("What should be the height of our Christmas tree?: ");
+        uint height = UInt32.Parse(Console.ReadLine());
+        for (int i = 0; i < height; i++)
+        {
+            for (int j = 0; j < height-i; j++)
+            {
+                Console.Write(" ");
+            }
+
+            for (int j = 0; j < 2*i-1; j++)
+            {
+                Console.Write("*");
+            }
+            Console.WriteLine();
+        }
     }
 }
