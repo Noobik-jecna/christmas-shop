@@ -33,9 +33,13 @@ class Program
     private static string ListOfPresents(List<Present> presents)
     {
         string result = "Presents:\n";
-        for (int i = 0; i < presents.Count; i++)
+        int i = 0;
+        double finalPrice = 0;
+        foreach (Present present in presents)
         { 
             result += $"{i+1}.- {presents[i]}\n";
+            finalPrice += present.Price;
+            i++;
         }
         return result;
     }
