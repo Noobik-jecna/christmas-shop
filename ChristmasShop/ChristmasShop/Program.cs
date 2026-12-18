@@ -6,11 +6,11 @@ class Program
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
         Console.WriteLine("Merry Christmas!");
-        List<string> presents = new List<string>();
+        List<Present> presents = new List<Present>();
         LoadPresents(presents);
     }
 
-    static void LoadPresents(List<string> presents)
+    static void LoadPresents(List<Present> presents)
     {
         int end = 0;
         do
@@ -20,13 +20,17 @@ class Program
             if (present == "0")
                 end = 1;
             else
-                presents.Add(present);
+            {
+                Console.Write("And what about the price?: ");
+                double price = double.Parse(Console.ReadLine());
+                presents.Add(new Present(price,present));
+            }
         } while (end == 0);
         Console.WriteLine(ListOfPresents(presents));
         AmountOfPresents(presents);
     }
 
-    private static string ListOfPresents(List<string> presents)
+    private static string ListOfPresents(List<Present> presents)
     {
         string result = "Presents:\n";
         for (int i = 0; i < presents.Count; i++)
@@ -36,7 +40,7 @@ class Program
         return result;
     }
 
-    private static void AmountOfPresents(List<string> presents)
+    private static void AmountOfPresents(List<Present> presents)
     {
         Console.WriteLine($"Amount of presents: {presents.Count}");
         Console.ReadKey();
